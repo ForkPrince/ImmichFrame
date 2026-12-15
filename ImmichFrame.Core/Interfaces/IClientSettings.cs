@@ -2,6 +2,7 @@ namespace ImmichFrame.Core.Interfaces
 {
     public interface IClientSettings
     {
+        public string ImageOrder { get; }
         public int Interval { get; }
         public double TransitionDuration { get; }
         public bool DownloadImages { get; }

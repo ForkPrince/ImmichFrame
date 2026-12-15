@@ -5,6 +5,7 @@ namespace ImmichFrame.WebApi.Models;
 public class ClientSettingsDto(IClientSettings settings) : IClientSettings
 {
     public int Interval => settings.Interval;
+    public string ImageOrder => settings.ImageOrder;
     public double TransitionDuration => settings.TransitionDuration;
     public bool DownloadImages => settings.DownloadImages;
     public int RenewImagesDuration => settings.RenewImagesDuration;

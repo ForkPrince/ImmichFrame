@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using ImmichFrame.Core.Interfaces;
+using ImmichFrame.Core.Models;
 using YamlDotNet.Serialization;
 
 namespace ImmichFrame.WebApi.Models;
@@ -36,6 +37,7 @@ public class ServerSettings : IServerSettings
 
 public class GeneralSettings : IGeneralSettings
 {
+    public string ImageOrder { get; set; } = ImageOrderMode.Random;
     public bool DownloadImages { get; set; } = false;
     public string Language { get; set; } = "en";
     public string? ImageLocationFormat { get; set; } = "City,State,Country";
@@ -73,7 +75,15 @@ public class GeneralSettings : IGeneralSettings
     public string? AuthenticationSecret { get; set; }
     public string? AdminPassword { get; set; }
 
-    public void Validate() { }
+    public void Validate()
+    {
+        ImageOrder = (ImageOrder ?? ImageOrderMode.Random).ToLowerInvariant();
+        if (!ImageOrderMode.IsValid(ImageOrder))
+        {
+            throw new InvalidOperationException(
+                $"ImageOrder must be one of: {string.Join(", ", ImageOrderMode.All)}");
+        }
+    }
 }
 
 public class ServerAccountSettings : IAccountSettings

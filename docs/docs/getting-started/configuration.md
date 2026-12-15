@@ -153,6 +153,11 @@ General:
   PlayAudio: false # boolean
   # Allow two portrait images to be displayed next to each other
   Layout: "splitview" # single | splitview
+  # How the next picture is chosen: random | sequential | shuffle
+  # random:     any picture from the library (the old behavior)
+  # sequential: walk the library in chronological order, one after another
+  # shuffle:    shuffle the library, then play it one after another
+  ImageOrder: "random" # string
 
 # multiple accounts permitted
 Accounts:

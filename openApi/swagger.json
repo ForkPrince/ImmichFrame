@@ -1017,9 +1017,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1040,9 +1038,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1111,9 +1107,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1284,9 +1278,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1317,9 +1309,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1349,6 +1339,10 @@
           "interval": {
             "type": "integer",
             "format": "int32"
+          },
+          "imageOrder": {
+            "type": "string",
+            "nullable": true
           },
           "transitionDuration": {
             "type": "number",
@@ -1466,9 +1460,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1588,9 +1580,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1599,6 +1589,10 @@
       "GeneralSettings": {
         "type": "object",
         "properties": {
+          "imageOrder": {
+            "type": "string",
+            "nullable": true
+          },
           "downloadImages": {
             "type": "boolean"
           },
@@ -1862,9 +1856,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1895,9 +1887,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -1966,9 +1956,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -2172,9 +2160,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -2230,9 +2216,7 @@
           },
           "additionalProperties": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "nullable": true
           }
         },
@@ -2246,5 +2230,22 @@
         "scheme": "bearer"
       }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "Admin"
+    },
+    {
+      "name": "Asset"
+    },
+    {
+      "name": "Calendar"
+    },
+    {
+      "name": "Config"
+    },
+    {
+      "name": "Weather"
+    }
+  ]
 }

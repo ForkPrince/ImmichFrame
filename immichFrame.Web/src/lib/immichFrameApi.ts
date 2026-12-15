@@ -30,6 +30,7 @@ export type ProblemDetails = {
     [key: string]: any;
 };
 export type GeneralSettings = {
+    imageOrder?: string | null;
     downloadImages?: boolean;
     language?: string | null;
     imageLocationFormat?: string | null;
@@ -119,7 +120,7 @@ export type ExifResponseDto = {
     state?: string | null;
     timeZone?: string | null;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type UserResponseDto = {
@@ -130,7 +131,7 @@ export type UserResponseDto = {
     profileChangedAt: string;
     profileImagePath: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type PersonOtherResponseDto = {
@@ -139,7 +140,7 @@ export type PersonOtherResponseDto = {
     role: PersonUserRole;
     sharedById: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type PeopleUserResponseDto = {
@@ -151,7 +152,7 @@ export type PeopleUserResponseDto = {
     profileImagePath: string;
     role: PersonUserRole;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type PersonResponseDto = {
@@ -167,7 +168,7 @@ export type PersonResponseDto = {
     thumbnailPath: string;
     updatedAt?: string | null;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type AssetStackResponseDto = {
@@ -175,7 +176,7 @@ export type AssetStackResponseDto = {
     id: string;
     primaryAssetId: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type TagResponseDto = {
@@ -187,7 +188,7 @@ export type TagResponseDto = {
     updatedAt: string;
     value: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type AssetResponseDto = {
@@ -225,7 +226,7 @@ export type AssetResponseDto = {
     visibility: AssetVisibility;
     width?: number | null;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type AssetFaceResponseDto = {
@@ -239,21 +240,21 @@ export type AssetFaceResponseDto = {
     person?: PersonResponseDto;
     sourceType?: SourceType;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type AlbumUserResponseDto = {
     role: AlbumUserRole;
     user: UserResponseDto;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type ContributorCountResponseDto = {
     assetCount?: number;
     userId: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type AlbumResponseDto = {
@@ -274,7 +275,7 @@ export type AlbumResponseDto = {
     startDate?: string | null;
     updatedAt: string;
     additionalProperties?: {
-        [key: string]: any | null;
+        [key: string]: any;
     } | null;
 };
 export type ImageResponse = {
@@ -293,6 +294,7 @@ export type IAppointment = {
 };
 export type ClientSettingsDto = {
     interval?: number;
+    imageOrder?: string | null;
     transitionDuration?: number;
     downloadImages?: boolean;
     renewImagesDuration?: number;

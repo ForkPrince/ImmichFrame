@@ -35,6 +35,13 @@ export const generalSections: SectionDef[] = [
 	{
 		title: 'Display',
 		fields: [
+			{
+				key: 'imageOrder',
+				label: 'Image order',
+				type: 'select',
+				options: ['random', 'sequential', 'shuffle'],
+				help: 'random: any picture. sequential: one after another. shuffle: shuffled, then one after another.'
+			},
 			{ key: 'interval', label: 'Interval (seconds)', type: 'number' },
 			{
 				key: 'transitionDuration',

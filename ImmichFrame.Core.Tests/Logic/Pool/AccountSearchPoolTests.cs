@@ -2,6 +2,7 @@ using ImmichFrame.Core.Api;
 using ImmichFrame.Core.Helpers;
 using ImmichFrame.Core.Interfaces;
 using ImmichFrame.Core.Logic.Pool;
+using ImmichFrame.Core.Models;
 using Moq;
 using NUnit.Framework;
 
@@ -253,6 +254,79 @@ public class AccountSearchPoolTests
 
         _api.Verify(a => a.SearchAssetStatisticsAsync(It.IsAny<StatisticsSearchDto>(), It.IsAny<CancellationToken>()), Times.Once);
     }
+
+    [Test]
+    public async Task GetAssets_SequentialOrder_SearchesMetadataInChronologicalOrder()
+    {
+        _pool = new AccountSearchPool(_cache.Object, _api.Object, _settings.Object, ImageOrderMode.Sequential);
+        _api.Setup(a => a.SearchAssetsAsync(
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MetadataSearchDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(SearchPage(
+                [
+                    new AssetResponseDto { Id = Guid.NewGuid(), Type = AssetTypeEnum.IMAGE },
+                    new AssetResponseDto { Id = Guid.NewGuid(), Type = AssetTypeEnum.IMAGE }
+                ],
+                nextCursor: "next"));
+
+        var assets = (await _pool.GetAssets(2)).ToList();
+
+        Assert.That(assets, Has.Count.EqualTo(2));
+        _api.Verify(a => a.SearchAssetsAsync(
+            It.IsAny<string>(), It.IsAny<string>(), It.Is<MetadataSearchDto>(dto =>
+                dto.Cursor == null &&
+                dto.OrderBy!.Field == SearchOrderField.LocalDateTime &&
+                dto.OrderBy.Direction == AssetOrder.Asc &&
+                dto.WithExif == true &&
+                dto.Filter!.TrashedAt != null), It.IsAny<CancellationToken>()), Times.Once);
+        _api.Verify(a => a.SearchRandomAsync(It.IsAny<RandomSearchDto>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Test]
+    public async Task GetAssets_SequentialOrder_ServesQueueBeforeFetchingAgain()
+    {
+        _pool = new AccountSearchPool(_cache.Object, _api.Object, _settings.Object, ImageOrderMode.Sequential);
+        _api.Setup(a => a.SearchAssetsAsync(
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MetadataSearchDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(SearchPage(
+                [
+                    new AssetResponseDto { Id = Guid.NewGuid(), Type = AssetTypeEnum.IMAGE },
+                    new AssetResponseDto { Id = Guid.NewGuid(), Type = AssetTypeEnum.IMAGE }
+                ],
+                nextCursor: null));
+
+        var first = (await _pool.GetAssets(1)).Single();
+        var second = (await _pool.GetAssets(1)).Single();
+
+        Assert.That(second.Id, Is.Not.EqualTo(first.Id));
+        _api.Verify(a => a.SearchAssetsAsync(
+            It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MetadataSearchDto>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Test]
+    public async Task GetAssets_ShuffleOrder_ReturnsEveryAssetOfAPage()
+    {
+        _pool = new AccountSearchPool(_cache.Object, _api.Object, _settings.Object, ImageOrderMode.Shuffle);
+        var ids = Enumerable.Range(0, 10).Select(_ => Guid.NewGuid()).ToList();
+        _api.Setup(a => a.SearchAssetsAsync(
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MetadataSearchDto>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(SearchPage(
+                ids.Select(id => new AssetResponseDto { Id = id, Type = AssetTypeEnum.IMAGE }).ToArray(),
+                nextCursor: null));
+
+        var assets = (await _pool.GetAssets(10)).Select(a => a.Id).ToList();
+
+        Assert.That(assets, Is.EquivalentTo(ids));
+        _api.Verify(a => a.SearchRandomAsync(It.IsAny<RandomSearchDto>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    private static SearchResponseDto SearchPage(AssetResponseDto[] items, string? nextCursor) => new()
+    {
+        Assets = new SearchAssetResponseDto
+        {
+            Items = items,
+            NextCursor = nextCursor
+        }
+    };
 
     private void VerifyRandom(Func<RandomSearchDto, bool> match) =>
         _api.Verify(a => a.SearchRandomAsync(It.Is<RandomSearchDto>(dto => match(dto)), It.IsAny<CancellationToken>()), Times.Once);

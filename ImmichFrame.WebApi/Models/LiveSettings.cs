@@ -20,6 +20,7 @@ public class LiveGeneralSettings(ISettingsProvider _provider) : IGeneralSettings
     private IGeneralSettings Current => _provider.Current.GeneralSettings;
 
     public int Interval => Current.Interval;
+    public string ImageOrder => Current.ImageOrder;
     public double TransitionDuration => Current.TransitionDuration;
     public bool DownloadImages => Current.DownloadImages;
     public int RenewImagesDuration => Current.RenewImagesDuration;

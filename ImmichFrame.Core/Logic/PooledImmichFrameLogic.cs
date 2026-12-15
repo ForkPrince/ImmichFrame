@@ -50,7 +50,7 @@ public class PooledImmichFrameLogic : IAccountImmichFrameLogic, IDisposable
         // Memories-only skips the library search. Every other case needs it.
         if (!showMemories || hasSource)
         {
-            pools.Add(new AccountSearchPool(_apiCache, _immichApi, accountSettings));
+            pools.Add(new AccountSearchPool(_apiCache, _immichApi, accountSettings, _generalSettings.ImageOrder));
         }
 
         if (showMemories)
