@@ -26,6 +26,10 @@ RUN dotnet publish --runtime linux-${TARGETARCH} --self-contained false -p:Assem
 # Stage 3: Build frontend with Node.js
 FROM node:22-bookworm-slim AS build-node
 
+# Optional path prefix when served behind a reverse proxy, e.g. /kiosk
+ARG IMMICHFRAME_BASE_PATH=""
+ENV IMMICHFRAME_BASE_PATH=$IMMICHFRAME_BASE_PATH
+
 USER node
 WORKDIR /app
 COPY --chown=node:node ./immichFrame.Web/package*.json ./

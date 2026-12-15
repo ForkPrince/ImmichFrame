@@ -2,6 +2,7 @@ import * as api from '$lib/immichFrameApi';
 import { AdminUiState } from '$lib/immichFrameApi';
 import { configStore } from '$lib/stores/config.store.js';
 import { clientIdentifierStore } from '$lib/stores/persist.store';
+import { base } from '$app/paths';
 import { redirect } from '@sveltejs/kit';
 import { get } from 'svelte/store';
 import type { PageLoad } from './$types';
@@ -25,7 +26,7 @@ export const load: PageLoad = async ({ url }) => {
 	// showing an empty frame. Only on a fresh install — a configured instance
 	// without an admin password reports "disabled" and is left alone.
 	if (adminState === AdminUiState.Setup) {
-		redirect(307, '/admin');
+		redirect(307, `${base}/admin`);
 	}
 
 	configStore.ps(configRequest.data);

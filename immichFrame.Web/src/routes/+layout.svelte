@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { base } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { useViewportHeight } from '$lib/hooks/useViewportHeight';
 
@@ -14,6 +15,6 @@
 	});
 </script>
 
-<link rel="stylesheet" href="/static/custom.css" />
+<link rel="stylesheet" href="{base}/static/custom.css" />
 
 {@render children?.()}
