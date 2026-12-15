@@ -293,14 +293,4 @@ volumes:
       - /PATH/TO/YOUR/custom.css:/app/wwwroot/static/custom.css
 ```
 
-### Serving under a path prefix
-
-If a reverse proxy exposes ImmichFrame under a sub-path (for example `https://example.com/kiosk`), the web UI has to be built with that prefix:
-
-```bash
-docker build --build-arg IMMICHFRAME_BASE_PATH=/kiosk -t immichframe .
-```
-
-The proxy should strip `/kiosk` before forwarding to ImmichFrame, and keep `/api` routed to ImmichFrame as well. The prefix is baked into the web UI at build time, so it cannot be changed at runtime.
-
 [openweathermap-url]: https://openweathermap.org/appid
